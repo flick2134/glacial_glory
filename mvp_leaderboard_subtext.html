@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>A1 Viewer (CSV Method)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    #a1-text {
+      font-size: 2rem;
+      padding: 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="a1-text">Loading A1 content...</div>
+
+  <script>
+    const SHEET_ID = "1AHt07ap_8bMBxDM-ZUdlNYyRCiNqJOdA9mgolGRu2Ho";
+    const GID = "810975219";
+    const URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GID}`;
+
+    async function fetchA1() {
+      try {
+        const res = await fetch(URL);
+        const text = await res.text();
+        const firstCell = text.split("\n")[0].split(",")[0];
+        document.getElementById("a1-text").innerText = firstCell || "A1 is empty";
+      } catch (err) {
+        console.error("Error fetching CSV:", err);
+        document.getElementById("a1-text").innerText = "Failed to load A1.";
+      }
+    }
+
+    fetchA1();
+    setInterval(fetchA1, 3000); // update every 3s
+  </script>
+</body>
+</html>

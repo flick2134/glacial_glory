@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Logos</title>
+  <style>
+    body {
+      background-color: #0f172a;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 40px 20px;
+    }
+
+    /* Use flexbox instead of grid for perfect centering on all rows */
+    .team-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center; /* ✅ centers every row */
+      gap: 16px;
+      max-width: 100%;
+    }
+
+    .team-box {
+      background-color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 120px;
+      width: 120px;
+      border: 0px solid #ffffff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .team-box:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.25);
+    }
+
+    .team-box img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+    }
+
+    @media (max-width: 800px) {
+      .team-box {
+        height: 100px;
+        width: 100px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .team-box {
+        height: 80px;
+        width: 80px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="teamContainer" class="team-container"></div>
+
+  <script>
+    const sheetId = "1uhcK932M28ZYpuYUCuezL7PEcuiA9OE8G1J5ZNYkQ_A";
+    const gid = "38258553";
+    const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&gid=${gid}`;
+
+    async function loadLogos() {
+      try {
+        const res = await fetch(url + "&cacheBust=" + Date.now());
+        const text = await res.text();
+        const json = JSON.parse(text.substring(47).slice(0, -2));
+        const rows = json.table.rows;
+
+        const container = document.getElementById("teamContainer");
+        container.innerHTML = "";
+
+        rows.forEach((row) => {
+          const logoUrl = row.c[1]?.v; // Column B
+          if (logoUrl) {
+            const box = document.createElement("div");
+            box.className = "team-box";
+            const img = document.createElement("img");
+            img.src = logoUrl;
+            img.alt = "Team Logo";
+            box.appendChild(img);
+            container.appendChild(box);
+          }
+        });
+      } catch (err) {
+        console.error("Error loading logos:", err);
+      }
+    }
+
+    // Initial load
+    loadLogos();
+
+    // Auto-refresh every 5 seconds
+    setInterval(loadLogos, 5000);
+  </script>
+</body>
+</html>

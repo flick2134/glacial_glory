@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Team Status Production</title>
+  <style>
+    @font-face {
+      font-family: 'MicrogrammaD';
+      src: url('Microgramma D Extended Bold.otf') format('opentype');
+    }
+
+    body {
+      font-family: MicrogrammaD, Arial, sans-serif;
+      background: #0c0c0c;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      text-align: center;
+      color: #00ffcc;
+    }
+
+    p {
+      color: #aaa;
+      font-size: 0.9rem;
+      margin-bottom: 30px;
+    }
+
+    .file-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      max-width: 90%;
+    }
+
+    a {
+      text-decoration: none;
+      color: white;
+      background: #1a1a1a;
+      padding: 12px 20px;
+      border: 2px solid #00ffcc;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      font-size: 1rem;
+      text-transform: capitalize;
+    }
+
+    a:hover {
+      background: #00ffcc;
+      color: #000;
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.8rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>Live Team Status Production</h1>
+  <p>Select any overlay or page to open:</p>
+  <div class="file-list" id="fileList">Loading files...</div>
+
+  <footer>Auto-generated index by Sahl ✨</footer>
+
+  <script>
+    // List of HTML files in this folder
+    const htmlFiles = [
+      "live_team_overlay_no_api.html",
+      "map_view_team.html",
+      "match_overlay_map.html",
+      "match_overlay_number_text.html",
+      "mvp.html",
+      "mvp_leaderboard_subtext.html",
+      "new_leaderboard.html",
+      "new_live_status.html",
+      "squad_wipe_overlay.html",
+      "team_display.html",
+      "timer.html",
+      "wwcd.html",
+      "ignore-this.html"
+      "leaderboard_full_opacity.html"
+    ];
+
+    const container = document.getElementById("fileList");
+    container.innerHTML = "";
+    htmlFiles.forEach(file => {
+      const link = document.createElement("a");
+      link.href = file;
+      link.textContent = file.replace(".html", "").replace(/_/g, " ");
+      container.appendChild(link);
+    });
+  </script>
+</body>
+</html>
